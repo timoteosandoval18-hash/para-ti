@@ -5,32 +5,172 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Para ti ❤️</title>
     <style>
-        body {
+        * {
             margin: 0;
-            background: #fff5f8;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
             font-family: Arial, sans-serif;
+            overflow-x: hidden;
+        }
+        
+        /* PANTALLA 1: Vaquita */
+        #pantalla1 {
             min-height: 100vh;
+            background: #fff5f8;
             display: flex;
             flex-direction: column;
             justify-content: center;
             align-items: center;
+            padding: 20px;
+            transition: opacity 1s ease;
         }
+        
         h1 {
             color: #d63384;
             font-size: 3em;
             margin-bottom: 20px;
             text-align: center;
         }
-        img {
+        
+        #pantalla1 img {
             max-width: 85%;
-            max-height: 65vh;
+            max-height: 55vh;
             border-radius: 20px;
             box-shadow: 0 10px 25px rgba(214, 51, 132, 0.3);
+            margin-bottom: 30px;
+        }
+        
+        .boton-entrar {
+            background: #d63384;
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.5em;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(214, 51, 132, 0.4);
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        
+        .boton-entrar:hover {
+            transform: scale(1.05);
+            box-shadow: 0 12px 25px rgba(214, 51, 132, 0.5);
+        }
+        
+        .boton-entrar:active {
+            transform: scale(0.98);
+        }
+        
+        /* PANTALLA 2: Atardecer */
+        #pantalla2 {
+            display: none;
+            min-height: 100vh;
+            background: linear-gradient(to bottom, #ff7e5f, #feb47b, #ff6b9d, #c06c84);
+            padding: 40px 20px;
+            animation: aparecer 1.5s ease;
+        }
+        
+        @keyframes aparecer {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        .contenedor-texto {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 30px 25px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+        }
+        
+        .contenedor-texto h2 {
+            color: #fff;
+            text-align: center;
+            font-size: 2em;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .contenedor-texto p {
+            color: #fff;
+            font-size: 1.1em;
+            line-height: 1.8;
+            margin-bottom: 18px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+        
+        .contenedor-texto p.espacio {
+            margin-bottom: 25px;
+        }
+        
+        .corazon {
+            text-align: center;
+            font-size: 2em;
+            margin-top: 20px;
+        }
+        
+        .oculto {
+            opacity: 0;
+            pointer-events: none;
         }
     </style>
 </head>
 <body>
-    <h1>Para ti ❤️</h1>
-    <img src="vaquita.jpg" alt="Vaquita con ramo">
+    <!-- PANTALLA 1 -->
+    <div id="pantalla1">
+        <h1>Para ti ❤️</h1>
+        <img src="vaquita.jpg" alt="Vaquita con ramo">
+        <button class="boton-entrar" onclick="mostrarAtardecer()">ENTRAR</button>
+    </div>
+    
+    <!-- PANTALLA 2 -->
+    <div id="pantalla2">
+        <div class="contenedor-texto">
+            <h2>Este lugar es solo para ti</h2>
+            <p class="espacio">Porque te mereces todo lo bonito del mundo.</p>
+            
+            <p>Eres muy hermosa, encantadora, inteligente, divertida, tierna, especial, increíble, auténtica y la más linda de todas.</p>
+            
+            <p class="espacio">Tu sonrisa me encanta, tus ojitos me encantan, tu rostro me encanta todo me encanta de ti.</p>
+            
+            <p>No te lo digo siempre pero eres muy linda y tierna, me encanta como eres.</p>
+            
+            <p class="espacio">Eres la persona más linda que he conocido en la vida. Y no hablo solo del físico. A ti te tocó tener bonitos sentimientos y ser muy hermosa y perfecta.</p>
+            
+            <p>Me encanta tu sonrisa, cuando te observo me quedo sin palabras de lo linda que eres. Eres incomparable.</p>
+            
+            <p class="espacio">La palabra "bonita" se queda corta para describirte porque tú eres más que eso.</p>
+            
+            <p>Cuando programo algo para ti o así es porque pienso en ti, de lo tierna y hermosa que eres.</p>
+            
+            <p class="espacio">Tienes una belleza que no me cansa la verdad, entre más te veo más bonita te me haces.</p>
+            
+            <p>Me gustó todo de ti, no podría elegir una sola cosa que me gusta de ti porque todo me encanta.</p>
+            
+            <p class="espacio">Si te digo que eres muy bonita y tierna es porque de verdad lo eres, yo no mentiría mucho menos a ti. Solo programo para ti, no soy mucho de hacer estas cosas pero lo hago por ti.</p>
+            
+            <p>Eres mi niña insana, linda, tierna.</p>
+            
+            <p class="espacio">Eres la única persona a la que le programo cosas así, me esfuerzo por hacer algo detallado para que te pueda gustar.</p>
+            
+            <div class="corazon">💕</div>
+        </div>
+    </div>
+    
+    <script>
+        function mostrarAtardecer() {
+            document.getElementById('pantalla1').classList.add('oculto');
+            setTimeout(() => {
+                document.getElementById('pantalla1').style.display = 'none';
+                document.getElementById('pantalla2').style.display = 'block';
+            }, 1000);
+        }
+    </script>
 </body>
-  </html>
+</html>
